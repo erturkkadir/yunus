@@ -14,9 +14,36 @@ Soru: Bu şiirler tek kalemden çıkmış gibi mi, yoksa matematik bir ayrım g�
 - **Yapay zekânın sahte Yunus'u çoğunlukla yakalanıyor.** 60 sahtenin 56'sı. Ama bu genel bir sahte dedektörü değil (aşağıda).
 - **Yüzyıl da söylenemiyor.** `7_yuzyil.py` ve `4_dil_saati.png`, `7_yuzyil.png` grafikleri o ilk listeye dayanıyor. "165 yıl daha genç" sonucu geçersiz sayılmalı, videoda kullanılmıyor.
 
-## Çalıştırma
+## Kendi şairinle dene
 
-    pip install numpy scipy scikit-learn matplotlib
+Hiçbir şey indirmeden, depodaki örneklerle:
+
+    git clone https://github.com/erturkkadir/yunus && cd yunus
+    pip install -r requirements.txt
+    python3 4_kendi_metnin.py sahte_yunus/YZ_ezberden_1.txt sahte_yunus/YZ_ezberden_2.txt
+
+İkisini de aynı yapay zekâ yazdı, beklenen sonuç "ayrım gösterilemedi".
+
+Kendi seçtiğin iki şairle: her şair için bir metin dosyası hazırla. Her dize bir satır, şiirlerin arasında tek başına `---`.
+
+    python3 4_kendi_metnin.py veysel.txt mahzuni.txt --imza "Veysel,Mahzuni"
+    python3 4_kendi_metnin.py veysel.txt mahzuni.txt --imza "Veysel,Mahzuni" --kimin supheli.txt
+
+Hazır külliyatta en az 5 şiiri olan 43 şairden ikisiyle (Fuzûlî, Karacaoğlan, Orhan Veli...):
+
+    bash veri_indir.sh && python3 1_veri.py
+    python3 4_kendi_metnin.py --liste
+    python3 4_kendi_metnin.py --sair "Karacaoğlan" "Pir Sultan Abdal"
+
+Yanılmamak için:
+
+1. **İki grubu da aynı kaynaktan al.** Yoksa makine şairi değil, yayına hazırlayanı ayırır.
+2. **Adları `--imza` ile sil.** Yoksa makine üslubu değil, son dizedeki adı okur.
+3. **Grup başına en az 15 şiir koy.** "Ayrım gösterilemedi", "aynı kişi" demek değildir.
+
+## Yunus deneyini baştan çalıştır
+
+    pip install -r requirements.txt
     bash veri_indir.sh           # metinleri herkese açık depolardan indirir
     python3 1_veri.py            # külliyatı kurar
     python3 2_test.py            # bütün testler, 1-2 dakika
@@ -30,7 +57,6 @@ Soru: Bu şiirler tek kalemden çıkmış gibi mi, yoksa matematik bir ayrım g�
     python3 11_saat.py           # 8. sahnenin verisi
     python3 12_sahte_sina.py     # 9. sahnenin verisi
     python3 13_etiketsiz.py      # 10. sahnenin verisi
-    python3 4_kendi_metnin.py A.txt B.txt   # kendi iki şiir grubunu karşılaştır
 
 Şiir metinleri bu depoda **yok**. Şiirler kamu malı, ama çevriyazılar ve notlar editörlerin olabilir. `kulliyat.json` ve `ham/` klasörünü GitHub'a koyma (`.gitignore` bunu yapıyor).
 
