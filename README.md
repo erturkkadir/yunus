@@ -34,42 +34,6 @@ Soru: Bu şiirler tek kalemden çıkmış gibi mi, yoksa matematik bir ayrım g�
 
 Şiir metinleri bu depoda **yok**. Şiirler kamu malı, ama çevriyazılar ve notlar editörlerin olabilir. `kulliyat.json` ve `ham/` klasörünü GitHub'a koyma (`.gitignore` bunu yapıyor).
 
-## Manim kurulumu (videoyu çizmek için)
-
-Testler için gerekmez, yalnız sahneleri çizerken lazım. Sistem Python'u yükselince (örneğin 3.14) eski `manim` komutu kaybolabilir, çünkü Manim eski Python'un klasöründe kalır. Yeniden kurarken `pangocairo >= 1.30.0 is required` hatası çıkarsa eksik olan Python değil, Cairo ve Pango'nun geliştirme paketleridir. Debian ve Ubuntu'da:
-
-    sudo apt install build-essential pkg-config python3-dev libcairo2-dev libpango1.0-dev
-    uv venv --python 3.12 .venv
-    uv pip install --python .venv manim
-    .venv/bin/manim checkhealth
-
-İlk satır yönetici parolası ister, bir kez yeter. Sonrası bu klasörün içinde kalır, sistemdeki Python'a dokunmaz. Paket adları Manim'in kendi kurulum sayfasından. Bu dört satır henüz temiz bir makinede baştan sona denenmedi.
-
-`libcairo2-dev` olmadan da oldu: bu makinede `.venv`, eski Python 3.12 klasöründe kalan Manim 0.19.2 kopyalanıp `cairocffi` ile kuruldu.
-
-### Hazır sahneler
-
-    .venv/bin/python -m manim -qh sahne_01_acilis.py Acilis                 # açılış, 60 sn
-    .venv/bin/python -m manim -qh sahne_02_iki_yunus.py IkiYunus            # iki Yunus, 46 sn
-    .venv/bin/python -m manim -qh sahne_03_parmak_izi.py ParmakIzi          # parmak izi, 65 sn
-    .venv/bin/python -m manim -qh sahne_04_sinav.py Sinav                   # sınav, 37 sn
-    .venv/bin/python -m manim -qh sahne_05_yunus.py YunusSiirleri           # Yunus şiirleri, 75 sn
-    .venv/bin/python -m manim -qh sahne_06_tuzak.py Tuzak                   # tuzak, 55 sn
-    .venv/bin/python -m manim -qh sahne_07_kontrol.py Kontrol               # iki kontrol, 55 sn
-    .venv/bin/python -m manim -qh sahne_08_saat.py DilSaati                 # dil saati, 60 sn
-    .venv/bin/python -m manim -qh sahne_09_sahte.py SahteYunus              # sahte Yunus, 100 sn
-    .venv/bin/python -m manim -qh sahne_10_kac_yunus.py KacYunus            # kaç Yunus, 66 sn
-
-Hızlı önizleme için `-qh` yerine `-ql`. Çıktı `media/` klasörüne gider.
-
-Ortak renkler ve yazı tipleri `tema.py` içinde. Sahne 5 kontrol şiirlerini çizmiyor, çünkü anlatıda onlar 7. sahnede geliyor.
-
-Sahne 5'in sayıları metinleri indirmeden de hazır:
-
-- Noktalar: `sonuc/siir_puanlari.csv`. `cekirdek` camgöbeği, `dis` ve `asik` birlikte dış halka (amber), `kontrol` beyaz. `yalniz_site` satırlarını çizme.
-- Gri sahte gruplar: `sonuc/sonuclar.json` içinde `sans_dagilimi.ek` (1000 sayı). Amber çizgi: `test.ek.dis.auc`.
-- Renkler ve örnek çizim: `3_grafik.py`.
-
 ## Yöntem
 
 1. İmzalar silinir (Yunus, Emre, miskin, âşık, derviş, Taptuk...). Yoksa makine üslubu değil adı okur. Nakarat bir kez sayılır.
